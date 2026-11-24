@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Biometrics — Ascendant Design 1.0</title>
+  <link rel="stylesheet" href="css/mock.css" />
+  <link rel="stylesheet" href="css/design-lab.css" />
+  <link rel="stylesheet" href="css/biometrics.css" />
+</head>
+<body class="design-lab index-page">
+  <!-- Shared Face ID mask (Flaticon 7124494) — fill via currentColor -->
+  <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="0" height="0" aria-hidden="true" style="position:absolute;overflow:hidden">
+    <defs>
+      <mask id="asc-face-id-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64">
+        <image href="assets/face-id-mask.png" xlink:href="assets/face-id-mask.png" x="0" y="0" width="64" height="64" preserveAspectRatio="xMidYMid meet" />
+      </mask>
+      <symbol id="asc-fingerprint" viewBox="0 0 24 24">
+        <path fill="currentColor" d="M17.81 4.47c-.08 0-.16-.02-.23-.06C15.66 3.42 14 3 12.01 3c-1.98 0-3.86.47-5.57 1.41-.24.13-.54.04-.68-.2a.506.506 0 0 1 .2-.68C7.82 2.52 9.86 2 12.01 2c2.13 0 3.99.47 6.03 1.52.25.13.34.43.21.67a.49.49 0 0 1-.44.28zM3.5 9.72a.499.499 0 0 1-.41-.79c.99-1.4 2.25-2.5 3.75-3.27C9.98 4.04 14 4.03 17.15 5.65c1.5.77 2.76 1.86 3.75 3.25a.5.5 0 0 1-.12.7c-.23.16-.54.11-.7-.12a9.388 9.388 0 0 0-3.39-2.94c-2.87-1.47-6.54-1.47-9.4.01-1.36.7-2.5 1.7-3.4 2.96-.08.14-.23.21-.39.21zm6.25 12.07a.47.47 0 0 1-.35-.15c-.87-.87-1.34-1.43-2.01-2.64-.69-1.23-1.05-2.73-1.05-4.34 0-2.97 2.54-5.39 5.66-5.39s5.66 2.42 5.66 5.39c0 .28-.22.5-.5.5s-.5-.22-.5-.5c0-2.42-2.09-4.39-4.66-4.39s-4.66 1.97-4.66 4.39c0 1.44.32 2.77.93 3.85.64 1.15 1.08 1.64 1.85 2.42.19.2.19.51 0 .71-.11.1-.24.15-.37.15zm7.17-1.85c-1.19 0-2.24-.3-3.1-.89-1.49-1.01-2.38-2.65-2.38-4.39 0-.28.22-.5.5-.5s.5.22.5.5c0 1.41.72 2.74 1.94 3.56.71.48 1.54.71 2.54.71.24 0 .64-.03 1.04-.1.27-.05.53.13.58.41.05.27-.13.53-.41.58-.57.11-1.07.12-1.21.12zM14.91 22c-.04 0-.09-.01-.13-.02-1.59-.44-2.63-1.03-3.72-2.1a7.297 7.297 0 0 1-2.17-5.22c0-1.62 1.38-2.94 3.08-2.94s3.08 1.32 3.08 2.94c0 1.07.93 1.94 2.08 1.94s2.08-.87 2.08-1.94c0-3.77-3.25-6.83-7.25-6.83-2.84 0-5.44 1.58-6.61 4.03-.39.81-.59 1.76-.59 2.8 0 .78.07 2.01.67 3.61.1.26-.03.55-.29.64-.26.1-.55-.04-.64-.29a11.14 11.14 0 0 1-.73-3.96c0-1.2.23-2.29.68-3.24 1.33-2.79 4.28-4.6 7.51-4.6 4.55 0 8.25 3.51 8.25 7.83 0 1.62-1.38 2.94-3.08 2.94s-3.08-1.32-3.08-2.94c0-1.07-.93-1.94-2.08-1.94s-2.08.87-2.08 1.94c0 1.71.66 3.31 1.87 4.51.95.94 1.86 1.46 3.27 1.85.27.07.42.35.35.61-.05.23-.26.38-.47.38z" />
+      </symbol>
+      <symbol id="asc-shield-key" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3 L19.5 6 v5.2 c0 4.6-3.2 8.6-7.5 9.8 C7.7 19.8 4.5 15.8 4.5 11.2 V6 Z" />
+          <circle cx="12" cy="10.2" r="2.15" />
+          <path d="M12 12.35 V17.6" />
+          <path d="M12 15.4 h2.4" />
+        </g>
+      </symbol>
+    </defs>
+  </svg>
+
+  <div class="app">
+    <div class="lab">
+      <div class="lab-intro">
+        <h1>Auth overlays</h1>
+        <p>
+          Unlock surfaces in Ascendant satin — same fill language as menus, dialogs, and OSDs.
+          Face, fingerprint, security key, and password.
+        </p>
+        <nav class="lab-nav" aria-label="Jump">
+          <a href="#face">Face</a>
+          <a href="#fingerprint">Fingerprint</a>
+          <a href="#key">Security key</a>
+          <a href="#password">Password</a>
+        </nav>
+      </div>
+
+      <section class="lab-section" id="face">
+        <h2>Face unlock</h2>
+        <p class="lab-note">Prism is the chosen face unlock. Other directions kept for comparison.</p>
+
+        <div class="bio-layout" data-bio-root data-method="face" data-default="prism">
+          <div class="bio-picker" role="radiogroup" aria-label="Face style" data-bio-picker>
+            <button type="button" class="bio-pick on" role="radio" aria-checked="true" data-bio="prism">
+              <span class="bp-name">Prism</span>
+              <span class="bp-about">Satin card with dual rings</span>
+            </button>
+            <button type="button" class="bio-pick" role="radio" aria-checked="false" data-bio="aperture">
+              <span class="bp-name">Aperture</span>
+              <span class="bp-about">Concentric blades with a tracking sweep</span>
+            </button>
+            <button type="button" class="bio-pick" role="radio" aria-checked="false" data-bio="reticle">
+              <span class="bp-name">Reticle</span>
+              <span class="bp-about">Precision brackets and crosshair</span>
+            </button>
+            <button type="button" class="bio-pick" role="radio" aria-checked="false" data-bio="lattice">
+              <span class="bp-name">Lattice</span>
+              <span class="bp-about">Perspective depth grid + scan plane</span>
+            </button>
+            <button type="button" class="bio-pick" role="radio" aria-checked="false" data-bio="helix">
+              <span class="bp-name">Helix</span>
+              <span class="bp-about">Counter-rotating orbital arcs</span>
+            </button>
+            <button type="button" class="bio-pick" role="radio" aria-checked="false" data-bio="beacon">
+              <span class="bp-name">Beacon</span>
+              <span class="bp-about">Ripple pulses from an identity core</span>
+            </button>
+          </div>
+
+          <div class="bio-stage" data-bio-stage>
+            <div class="bio-stage-bar" role="group" aria-label="Phase" data-phase-bar>
+              <button type="button" data-phase="scanning" class="on">Scanning</button>
+              <button type="button" data-phase="success">Success</button>
+              <button type="button" data-phase="failure">Failure</button>
+            </div>
+
+            <div class="bio-panel" data-panel="aperture" data-phase="scanning">
+              <div class="fs-aperture" data-shake-root>
+                <div class="ring">
+                  <div class="ring-glass bio-glass" aria-hidden="true"></div>
+                  <span class="blade b1" aria-hidden="true"></span>
+                  <span class="blade b2" aria-hidden="true"></span>
+                  <span class="blade b3" aria-hidden="true"></span>
+                  <svg class="ticks" viewBox="0 0 168 168" aria-hidden="true">
+                    <circle class="t" cx="84" cy="84" r="74" pathLength="100" stroke-dasharray="1.2 6.3" />
+                    <circle class="sweep" cx="84" cy="84" r="66" pathLength="100" />
+                  </svg>
+                  <svg class="bio-face-id" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" fill="currentColor" mask="url(#asc-face-id-mask)" /></svg>
+                </div>
+              </div>
+              <div class="bio-label" data-label>Looking for you</div>
+              <div class="bio-detail" data-detail>Face · infrared</div>
+            </div>
+
+            <div class="bio-panel" data-panel="reticle" data-phase="scanning">
+              <div class="fs-reticle" data-shake-root>
+                <div class="hud">
+                  <div class="hud-glass bio-glass" aria-hidden="true"></div>
+                  <span class="bracket tl" aria-hidden="true"></span>
+                  <span class="bracket tr" aria-hidden="true"></span>
+                  <span class="bracket bl" aria-hidden="true"></span>
+                  <span class="bracket br" aria-hidden="true"></span>
+                  <span class="hair-h" aria-hidden="true"></span>
+                  <span class="hair-v" aria-hidden="true"></span>
+                  <span class="bio-telemetry tl">AZ 00.0</span>
+                  <span class="bio-telemetry tr">EL 00.0</span>
+                  <span class="bio-telemetry bl">ID · LOCK</span>
+                  <svg class="bio-face-id" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" fill="currentColor" mask="url(#asc-face-id-mask)" /></svg>
+                </div>
+              </div>
+              <div class="bio-label" data-label>Looking for you</div>
+              <div class="bio-detail" data-detail>Face · infrared</div>
+            </div>
+
+            <div class="bio-panel" data-panel="lattice" data-phase="scanning">
+              <div class="fs-lattice" data-shake-root>
+                <div class="frame bio-glass">
+                  <div class="grid" aria-hidden="true"></div>
+                  <div class="frame-edge" aria-hidden="true"></div>
+                  <div class="plane" aria-hidden="true"></div>
+                  <svg class="bio-face-id" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" fill="currentColor" mask="url(#asc-face-id-mask)" /></svg>
+                </div>
+              </div>
+              <div class="bio-label" data-label>Looking for you</div>
+              <div class="bio-detail" data-detail>Face · infrared</div>
+            </div>
+
+            <div class="bio-panel" data-panel="helix" data-phase="scanning">
+              <div class="fs-helix" data-shake-root>
+                <div class="orbit">
+                  <div class="orbit-glass bio-glass" aria-hidden="true"></div>
+                  <svg class="bio-rings" viewBox="0 0 172 172" aria-hidden="true">
+                    <circle class="track" cx="86" cy="86" r="78" />
+                    <circle class="track" cx="86" cy="86" r="58" />
+                    <circle class="arc-a" cx="86" cy="86" r="78" pathLength="100" />
+                    <circle class="arc-b" cx="86" cy="86" r="58" pathLength="100" />
+                    <g class="dots">
+                      <circle cx="86" cy="8" r="1.6" />
+                      <circle cx="164" cy="86" r="1.6" />
+                      <circle cx="86" cy="164" r="1.6" />
+                      <circle cx="8" cy="86" r="1.6" />
+                    </g>
+                  </svg>
+                  <svg class="bio-face-id" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" fill="currentColor" mask="url(#asc-face-id-mask)" /></svg>
+                </div>
+              </div>
+              <div class="bio-label" data-label>Looking for you</div>
+              <div class="bio-detail" data-detail>Face · infrared</div>
+            </div>
+
+            <div class="bio-panel on" data-panel="prism" data-phase="scanning">
+              <div class="fs-prism" data-shake-root>
+                <div class="card bio-glass">
+                  <div class="stage">
+                    <svg class="bio-rings" viewBox="0 0 172 172" aria-hidden="true">
+                      <circle class="track" cx="86" cy="86" r="78" />
+                      <circle class="track" cx="86" cy="86" r="58" />
+                      <circle class="arc" cx="86" cy="86" r="78" pathLength="100" />
+                      <circle class="arc arc-b" cx="86" cy="86" r="58" pathLength="100" />
+                    </svg>
+                    <svg class="bio-face-id" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" fill="currentColor" mask="url(#asc-face-id-mask)" /></svg>
+                  </div>
+                  <div class="bio-label" data-label>Looking for you</div>
+                  <div class="bio-detail" data-detail>Face · infrared</div>
+                  <div class="bio-telemetry">SEC · 256 · LIVE</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="bio-panel" data-panel="beacon" data-phase="scanning">
+              <div class="fs-beacon" data-shake-root>
+                <div class="well bio-glass">
+                  <span class="ripple r1" aria-hidden="true"></span>
+                  <span class="ripple r2" aria-hidden="true"></span>
+                  <span class="ripple r3" aria-hidden="true"></span>
+                  <span class="horizon" aria-hidden="true"></span>
+                  <svg class="bio-face-id" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" fill="currentColor" mask="url(#asc-face-id-mask)" /></svg>
+                </div>
+              </div>
+              <div class="bio-label" data-label>Looking for you</div>
+              <div class="bio-detail" data-detail>Face · infrared</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="lab-section" id="fingerprint">
+        <h2>Fingerprint</h2>
+        <p class="lab-note">Lattice HUD from face unlock, with the Material fingerprint glyph.</p>
+
+        <div class="bio-layout" data-bio-root data-method="fingerprint" data-default="lattice">
+          <div class="bio-picker" role="radiogroup" aria-label="Fingerprint style" data-bio-picker>
+            <button type="button" class="bio-pick on" role="radio" aria-checked="true" data-bio="lattice">
+              <span class="bp-name">Lattice</span>
+              <span class="bp-about">Perspective depth grid + scan plane</span>
+            </button>
+            <button type="button" class="bio-pick" role="radio" aria-checked="false" data-bio="pad">
+              <span class="bp-name">Pad</span>
+              <span class="bp-about">Sensor glass with quiet pulse</span>
+            </button>
+            <button type="button" class="bio-pick" role="radio" aria-checked="false" data-bio="fp-pill">
+              <span class="bp-name">Pill</span>
+              <span class="bp-about">Minimal floating status</span>
+            </button>
+          </div>
+
+          <div class="bio-stage" data-bio-stage>
+            <div class="bio-stage-bar" role="group" aria-label="Phase" data-phase-bar>
+              <button type="button" data-phase="scanning" class="on">Scanning</button>
+              <button type="button" data-phase="success">Success</button>
+              <button type="button" data-phase="failure">Failure</button>
+            </div>
+
+            <div class="bio-panel on" data-panel="lattice" data-phase="scanning">
+              <div class="fs-lattice" data-shake-root>
+                <div class="frame bio-glass">
+                  <div class="grid" aria-hidden="true"></div>
+                  <div class="frame-edge" aria-hidden="true"></div>
+                  <div class="plane" aria-hidden="true"></div>
+                  <svg class="bio-mark fingerprint" viewBox="0 0 24 24" aria-hidden="true"><use href="#asc-fingerprint" /></svg>
+                </div>
+              </div>
+              <div class="bio-label" data-label>Touch the fingerprint reader</div>
+              <div class="bio-detail" data-detail>Fingerprint</div>
+            </div>
+
+            <div class="bio-panel" data-panel="pad" data-phase="scanning">
+              <div class="fp-pad" data-shake-root>
+                <div class="pad bio-glass">
+                  <span class="pad-glow" aria-hidden="true"></span>
+                  <svg class="bio-mark fingerprint" viewBox="0 0 24 24" aria-hidden="true"><use href="#asc-fingerprint" /></svg>
+                </div>
+              </div>
+              <div class="bio-label" data-label>Touch the fingerprint reader</div>
+              <div class="bio-detail" data-detail>Fingerprint</div>
+            </div>
+
+            <div class="bio-panel" data-panel="fp-pill" data-phase="scanning">
+              <div class="bio-pill bio-glass" data-shake-root>
+                <svg class="bio-mark fingerprint" viewBox="0 0 24 24" aria-hidden="true"><use href="#asc-fingerprint" /></svg>
+                <div>
+                  <div class="bio-label" data-label>Touch the fingerprint reader</div>
+                  <div class="bio-detail" data-detail>Fingerprint</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="lab-section" id="key">
+        <h2>Security key</h2>
+        <p class="lab-note">Capsule HUD, touch card, and pill — same language as face, shaped for a key.</p>
+
+        <div class="bio-layout" data-bio-root data-method="key" data-default="capsule">
+          <div class="bio-picker" role="radiogroup" aria-label="Key style" data-bio-picker>
+            <button type="button" class="bio-pick on" role="radio" aria-checked="true" data-bio="capsule">
+              <span class="bp-name">Capsule</span>
+              <span class="bp-about">Squared glass with lattice + contact sweep</span>
+            </button>
+            <button type="button" class="bio-pick" role="radio" aria-checked="false" data-bio="touch">
+              <span class="bp-name">Touch</span>
+              <span class="bp-about">Satin card with live dots</span>
+            </button>
+            <button type="button" class="bio-pick" role="radio" aria-checked="false" data-bio="key-pill">
+              <span class="bp-name">Pill</span>
+              <span class="bp-about">Minimal floating status</span>
+            </button>
+          </div>
+
+          <div class="bio-stage" data-bio-stage>
+            <div class="bio-stage-bar" role="group" aria-label="Phase" data-phase-bar>
+              <button type="button" data-phase="scanning" class="on">Scanning</button>
+              <button type="button" data-phase="success">Success</button>
+              <button type="button" data-phase="failure">Failure</button>
+            </div>
+
+            <div class="bio-panel on" data-panel="capsule" data-phase="scanning">
+              <div class="key-capsule" data-shake-root>
+                <div class="capsule bio-glass">
+                  <div class="grid" aria-hidden="true"></div>
+                  <span class="cap-edge" aria-hidden="true"></span>
+                  <span class="cap-contact" aria-hidden="true"></span>
+                  <svg class="bio-mark key" viewBox="0 0 24 24" aria-hidden="true"><use href="#asc-shield-key" /></svg>
+                </div>
+              </div>
+              <div class="bio-label" data-label>Touch your security key</div>
+              <div class="bio-detail" data-detail>Security key</div>
+            </div>
+
+            <div class="bio-panel" data-panel="touch" data-phase="scanning">
+              <div class="key-touch" data-shake-root>
+                <div class="card bio-glass">
+                  <svg class="bio-mark key" viewBox="0 0 24 24" aria-hidden="true"><use href="#asc-shield-key" /></svg>
+                  <div class="bio-label" data-label>Touch your security key</div>
+                  <div class="bio-detail" data-detail>Security key</div>
+                  <div class="dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="bio-panel" data-panel="key-pill" data-phase="scanning">
+              <div class="bio-pill bio-glass" data-shake-root>
+                <svg class="bio-mark key" viewBox="0 0 24 24" aria-hidden="true"><use href="#asc-shield-key" /></svg>
+                <div>
+                  <div class="bio-label" data-label>Touch your security key</div>
+                  <div class="bio-detail" data-detail>Security key</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="lab-section" id="password">
+        <h2>Password</h2>
+        <p class="lab-note">Satin dialog card with field — same surface as overlays.</p>
+
+        <div class="bio-layout" data-bio-root data-method="password" data-default="card">
+          <div class="bio-picker" role="radiogroup" aria-label="Password style" data-bio-picker>
+            <button type="button" class="bio-pick on" role="radio" aria-checked="true" data-bio="card">
+              <span class="bp-name">Card</span>
+              <span class="bp-about">Dialog-style unlock with field</span>
+            </button>
+            <button type="button" class="bio-pick" role="radio" aria-checked="false" data-bio="pw-pill">
+              <span class="bp-name">Pill</span>
+              <span class="bp-about">Minimal floating status</span>
+            </button>
+          </div>
+
+          <div class="bio-stage" data-bio-stage>
+            <div class="bio-stage-bar" role="group" aria-label="Phase" data-phase-bar>
+              <button type="button" data-phase="scanning" class="on">Scanning</button>
+              <button type="button" data-phase="success">Success</button>
+              <button type="button" data-phase="failure">Failure</button>
+            </div>
+
+            <div class="bio-panel on" data-panel="card" data-phase="scanning">
+              <div class="pw-card" data-shake-root>
+                <div class="card bio-glass">
+                  <div class="pw-head">
+                    <div class="pw-lock">
+                      <svg class="bio-mark lock" viewBox="0 0 64 64" aria-hidden="true">
+                        <path d="M32 10a12 12 0 0 0-12 12v6H16v28h32V28h-4v-6A12 12 0 0 0 32 10zm0 6a6 6 0 0 1 6 6v6H26v-6a6 6 0 0 1 6-6zm0 22a5 5 0 1 1-3.5 1.5V48h7v-2.5A5 5 0 0 1 32 38z" />
+                      </svg>
+                    </div>
+                    <div>
+                      <div class="bio-label" data-label>Enter your password</div>
+                      <div class="bio-detail" data-detail>Password</div>
+                    </div>
+                  </div>
+                  <div class="pw-field" aria-hidden="true">
+                    <div class="dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                    <span class="caret"></span>
+                  </div>
+                  <div class="pw-meta"><span>AES · 256</span><span>SESSION · LIVE</span></div>
+                  <div class="pw-actions">
+                    <button type="button" class="btn" tabindex="-1">Cancel</button>
+                    <button type="button" class="btn primary" tabindex="-1">Unlock</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="bio-panel" data-panel="pw-pill" data-phase="scanning">
+              <div class="bio-pill bio-glass" data-shake-root>
+                <svg class="bio-mark lock" viewBox="0 0 64 64" aria-hidden="true">
+                  <path d="M32 10a12 12 0 0 0-12 12v6H16v28h32V28h-4v-6A12 12 0 0 0 32 10zm0 6a6 6 0 0 1 6 6v6H26v-6a6 6 0 0 1 6-6zm0 22a5 5 0 1 1-3.5 1.5V48h7v-2.5A5 5 0 0 1 32 38z" />
+                </svg>
+                <div>
+                  <div class="bio-label" data-label>Enter your password</div>
+                  <div class="bio-detail" data-detail>Password</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script src="js/shell.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      if (window.SettingsMock && SettingsMock.wireUI) SettingsMock.wireUI();
+
+      var copy = {
+        face: {
+          scanning: { label: "Looking for you", detail: "Face · infrared" },
+          success: { label: "Welcome back", detail: "Verified · infrared" },
+          failure: { label: "No match", detail: "Try again or use password" }
+        },
+        fingerprint: {
+          scanning: { label: "Touch the fingerprint reader", detail: "Fingerprint" },
+          success: { label: "Welcome back", detail: "Verified · fingerprint" },
+          failure: { label: "No match", detail: "Try again or use password" }
+        },
+        key: {
+          scanning: { label: "Touch your security key", detail: "Security key" },
+          success: { label: "Welcome back", detail: "Verified · key" },
+          failure: { label: "No match", detail: "Try again or use password" }
+        },
+        password: {
+          scanning: { label: "Enter your password", detail: "Password" },
+          success: { label: "Welcome back", detail: "Verified" },
+          failure: { label: "Incorrect password", detail: "Try again" }
+        }
+      };
+
+      document.querySelectorAll("[data-bio-root]").forEach(function (root) {
+        var picker = root.querySelector("[data-bio-picker]");
+        var stage = root.querySelector("[data-bio-stage]");
+        var phaseBar = root.querySelector("[data-phase-bar]");
+        if (!picker || !stage || !phaseBar) return;
+
+        var method = root.getAttribute("data-method") || "face";
+        var phase = "scanning";
+
+        function applyPhase(panel) {
+          panel.setAttribute("data-phase", phase);
+          var c = (copy[method] && copy[method][phase]) || copy.face.scanning;
+          panel.querySelectorAll("[data-label]").forEach(function (el) {
+            el.textContent = c.label;
+          });
+          panel.querySelectorAll("[data-detail]").forEach(function (el) {
+            el.textContent = c.detail;
+          });
+          if (phase === "failure") {
+            var shake = panel.querySelector("[data-shake-root]");
+            if (shake) {
+              shake.classList.remove("bio-shake");
+              void shake.offsetWidth;
+              shake.classList.add("bio-shake");
+            }
+          }
+        }
+
+        function show(id) {
+          picker.querySelectorAll(".bio-pick").forEach(function (b) {
+            var on = b.getAttribute("data-bio") === id;
+            b.classList.toggle("on", on);
+            b.setAttribute("aria-checked", on ? "true" : "false");
+          });
+          stage.querySelectorAll(".bio-panel").forEach(function (p) {
+            var on = p.getAttribute("data-panel") === id;
+            p.classList.toggle("on", on);
+            if (on) applyPhase(p);
+          });
+        }
+
+        function setPhase(p) {
+          phase = p;
+          phaseBar.querySelectorAll("button").forEach(function (b) {
+            b.classList.toggle("on", b.getAttribute("data-phase") === p);
+          });
+          var panel = stage.querySelector(".bio-panel.on");
+          if (panel) applyPhase(panel);
+        }
+
+        picker.addEventListener("click", function (e) {
+          var b = e.target.closest(".bio-pick");
+          if (!b) return;
+          show(b.getAttribute("data-bio"));
+        });
+
+        phaseBar.addEventListener("click", function (e) {
+          var b = e.target.closest("button[data-phase]");
+          if (!b) return;
+          setPhase(b.getAttribute("data-phase"));
+        });
+
+        show(root.getAttribute("data-default") || "aperture");
+      });
+    });
+  </script>
+</body>
+</html>

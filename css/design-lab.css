@@ -1,0 +1,223 @@
+/* Lab chrome only — Ascendant Design 1.0 components live in mock.css */
+
+body.design-lab {
+  background: #050508;
+}
+
+body.design-lab .app {
+  width: min(1100px, 100vw);
+  height: auto;
+  min-height: 0;
+  margin: 12px auto 40px;
+  display: block;
+  overflow: visible;
+}
+
+body.design-lab .lab {
+  padding: 24px 28px 48px;
+}
+
+body.design-lab .lab-intro {
+  margin-bottom: 28px;
+  max-width: 62ch;
+}
+
+body.design-lab .lab-intro h1 {
+  margin: 0 0 6px;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+body.design-lab .lab-intro p {
+  margin: 0;
+  color: var(--dim);
+  line-height: 1.45;
+}
+
+body.design-lab .lab-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 14px 0 0;
+}
+
+body.design-lab .lab-nav a {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--mute);
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--text) 4%, transparent);
+  box-shadow: inset 0 0 0 1px var(--hair);
+}
+
+body.design-lab .lab-nav a:hover {
+  color: var(--text);
+}
+
+body.design-lab .lab-section {
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+
+body.design-lab .lab-section > h2 {
+  margin: 0 0 4px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+body.design-lab .lab-section > .lab-note {
+  margin: 0 0 14px;
+  font-size: 12.5px;
+  color: var(--mute);
+  line-height: 1.4;
+  max-width: 70ch;
+}
+
+body.design-lab .lab-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+body.design-lab .lab-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 10px;
+}
+
+body.design-lab .lab-swatches {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 10px;
+}
+
+body.design-lab .lab-swatch {
+  border-radius: var(--r-card);
+  padding: 12px;
+  min-height: 72px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 4px;
+  box-shadow: inset 0 0 0 1px var(--hair);
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+body.design-lab .lab-swatch span {
+  font-weight: 500;
+  color: var(--mute);
+  font-size: 11px;
+}
+
+body.design-lab .lab-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--mute);
+  margin: 0 0 8px;
+}
+
+body.design-lab .lab-demo {
+  padding: 14px;
+  border-radius: var(--r-card);
+  background: color-mix(in srgb, var(--text) 2%, var(--bg));
+  box-shadow: inset 0 0 0 1px var(--hair);
+  margin-bottom: 12px;
+}
+
+body.design-lab .lab-demo.section-teal { --section: #4d9fff; }
+body.design-lab .lab-demo.section-amber { --section: #eeb43f; }
+body.design-lab .lab-demo.section-green { --section: #59d45b; }
+body.design-lab .lab-demo.section-pink { --section: #f7768e; }
+
+body.design-lab code {
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 0.92em;
+  color: var(--dim);
+}
+
+/* Force focus halo on demo buttons without trapping real keyboard focus */
+body.design-lab .btn.lab-focus {
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--text) 12%, transparent),
+    0 1px 2px color-mix(in srgb, var(--shadow) 40%, transparent),
+    0 0 0 3px color-mix(in srgb, var(--accent) 28%, transparent),
+    0 0 12px color-mix(in srgb, var(--accent) 35%, transparent);
+}
+body.design-lab .btn.accent.lab-focus {
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--text) 8%, transparent),
+    0 1px 2px color-mix(in srgb, var(--shadow) 35%, transparent),
+    0 0 0 3px color-mix(in srgb, var(--accent) 28%, transparent),
+    0 0 12px color-mix(in srgb, var(--accent) 35%, transparent);
+}
+body.design-lab .btn.primary.lab-focus {
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--text) 8%, transparent),
+    0 0 0 1px color-mix(in srgb, var(--accent) 28%, transparent),
+    0 1px 2px color-mix(in srgb, var(--shadow) 35%, transparent),
+    0 0 0 4px color-mix(in srgb, var(--accent) 22%, transparent),
+    0 0 18px color-mix(in srgb, var(--accent) 40%, transparent);
+}
+body.design-lab .btn.danger.lab-focus {
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--text) 6%, transparent),
+    0 1px 2px color-mix(in srgb, var(--shadow) 35%, transparent),
+    0 0 0 3px color-mix(in srgb, var(--danger) 28%, transparent),
+    0 0 12px color-mix(in srgb, var(--danger) 35%, transparent);
+}
+body.design-lab .btn.flat.lab-focus {
+  box-shadow:
+    0 0 0 3px color-mix(in srgb, var(--accent) 28%, transparent),
+    0 0 12px color-mix(in srgb, var(--accent) 30%, transparent);
+}
+
+/* Standalone app marks (same recipe as .app-defaults .app-tile) */
+body.design-lab .lab-overlay-demo {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 220px;
+  padding: 28px;
+  border-radius: var(--r-card);
+  overflow: hidden;
+  background: color-mix(in srgb, var(--text) 2%, var(--bg));
+  box-shadow: inset 0 0 0 1px var(--hair);
+}
+
+body.design-lab .lab-scrim {
+  position: absolute;
+  inset: 0;
+  background: color-mix(in srgb, #000 55%, transparent);
+}
+
+body.design-lab .lab-overlay-demo .dialog {
+  position: relative;
+  z-index: 1;
+}
+
+body.design-lab .lab-mark {
+  --tc: var(--accent);
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--tc);
+  background:
+    radial-gradient(circle at 18% 10%, color-mix(in srgb, var(--tc) 22%, transparent), transparent 75%),
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--text) 13%, var(--bg)),
+      color-mix(in srgb, var(--text) 4%, var(--bg))
+    );
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tc) 30%, transparent);
+}
