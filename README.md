@@ -20,6 +20,7 @@ Then open `http://localhost:8765/`.
 | `index.html` | Components |
 | `overlays.html` | Menus, dialogs, toasts, system notifications, OSDs |
 | `biometrics.html` | Auth overlays — face, fingerprint, security key, password |
+| `mockups/settings/` | Settings app mockup (After polish) — start at `index.html` |
 | `assets/face-id.png` | Face ID mark from [Flaticon](https://www.flaticon.com/free-icon/face-id_7124494) |
 | `css/mock.css` | Design tokens + components |
 | `css/biometrics.css` | Auth overlay styles |
