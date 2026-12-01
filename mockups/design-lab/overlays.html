@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Overlays — Nyx Design 1.0</title>
+  <link rel="stylesheet" href="css/mock.css" />
+  <link rel="stylesheet" href="css/design-lab.css" />
+</head>
+<body class="design-lab index-page">
+  <div class="app">
+    <div class="lab">
+      <div class="lab-intro">
+        <h1>Overlays</h1>
+        <p>
+          Floating surfaces — menus, dialogs, toasts, system notifications, and hardware OSDs.
+          Same satin language as the rest of NyxOS.
+        </p>
+        <nav class="lab-nav" aria-label="Jump">
+          <a href="#menu">Context menu</a>
+          <a href="#dialog">Dialog</a>
+          <a href="#toast">Toast</a>
+          <a href="#tip">Tooltip</a>
+          <a href="#notif">Notifications</a>
+          <a href="#osd">Volume &amp; brightness</a>
+          <a href="#scrim">Scrim</a>
+        </nav>
+      </div>
+
+      <section class="lab-section" id="menu">
+        <h2>Context menu</h2>
+        <p class="lab-note">
+          Most-used actions sit in an icon-only row at the top (tooltip on hover).
+          Everything else is a labeled row — same pattern as Files.
+        </p>
+        <div class="lab-row" style="align-items:flex-start;gap:24px">
+          <div class="menu">
+            <div class="menu-icons">
+              <button type="button" class="menu-icon-button" title="Cut (Ctrl+X)" aria-label="Cut"><span class="menu-ico cut" aria-hidden="true"></span></button>
+              <button type="button" class="menu-icon-button" title="Copy (Ctrl+C)" aria-label="Copy"><span class="menu-ico copy" aria-hidden="true"></span></button>
+              <button type="button" class="menu-icon-button" title="Paste into folder" aria-label="Paste"><span class="menu-ico paste" aria-hidden="true"></span></button>
+              <button type="button" class="menu-icon-button" title="Rename… (F2)" aria-label="Rename"><span class="menu-ico edit" aria-hidden="true"></span></button>
+              <button type="button" class="menu-icon-button danger" title="Move to Trash (Delete)" aria-label="Move to Trash"><span class="menu-ico trash" aria-hidden="true"></span></button>
+            </div>
+            <hr class="sep" />
+            <button type="button" class="menu-item"><span class="menu-ico open" aria-hidden="true"></span><span class="menu-label">Open</span><span class="menu-key">Enter</span></button>
+            <button type="button" class="menu-item"><span class="menu-ico folder" aria-hidden="true"></span><span class="menu-label">Open with…</span><span class="menu-chev">›</span></button>
+            <hr class="sep" />
+            <button type="button" class="menu-item"><span class="menu-ico copy" aria-hidden="true"></span><span class="menu-label">Copy and move</span><span class="menu-chev">›</span></button>
+            <button type="button" class="menu-item"><span class="menu-ico copy" aria-hidden="true"></span><span class="menu-label">Copy as text</span><span class="menu-chev">›</span></button>
+            <hr class="sep" />
+            <button type="button" class="menu-item"><span class="menu-ico info" aria-hidden="true"></span><span class="menu-label">Properties</span><span class="menu-key">Alt+Return</span></button>
+            <button type="button" class="menu-item danger"><span class="menu-ico trash" aria-hidden="true"></span><span class="menu-label">Delete without Trash</span><span class="menu-key">Shift+Delete</span></button>
+          </div>
+
+          <div class="menu">
+            <div class="menu-icons">
+              <button type="button" class="menu-icon-button" title="New folder" aria-label="New folder"><span class="menu-ico folder" aria-hidden="true"></span></button>
+              <button type="button" class="menu-icon-button" title="New file" aria-label="New file"><span class="menu-ico edit" aria-hidden="true"></span></button>
+              <button type="button" class="menu-icon-button" title="Paste (Ctrl+V)" aria-label="Paste"><span class="menu-ico paste" aria-hidden="true"></span></button>
+              <button type="button" class="menu-icon-button" title="Select all (Ctrl+A)" aria-label="Select all"><span class="menu-ico select" aria-hidden="true"></span></button>
+              <button type="button" class="menu-icon-button" title="Refresh" aria-label="Refresh"><span class="menu-ico refresh" aria-hidden="true"></span></button>
+            </div>
+            <hr class="sep" />
+            <button type="button" class="menu-item"><span class="menu-label">Sort by name</span></button>
+            <button type="button" class="menu-item"><span class="menu-label">Sort by date</span></button>
+            <button type="button" class="menu-item"><span class="menu-label">Sort by size</span></button>
+            <hr class="sep" />
+            <button type="button" class="menu-item"><span class="menu-ico info" aria-hidden="true"></span><span class="menu-label">Properties</span></button>
+          </div>
+        </div>
+      </section>
+
+      <section class="lab-section" id="dialog">
+        <h2>Dialog</h2>
+        <p class="lab-note">Modal confirmations. Primary / danger actions on the right.</p>
+        <div class="lab-row" style="align-items:flex-start;gap:20px">
+          <div class="dialog">
+            <h3>Forget this network?</h3>
+            <p>You’ll need the password again next time you join Home 5G.</p>
+            <div class="dlg-actions">
+              <button type="button" class="btn">Cancel</button>
+              <button type="button" class="btn danger">Forget</button>
+            </div>
+          </div>
+          <div class="dialog">
+            <h3>Install update?</h3>
+            <p>Generation 35 is ready. The session will restart when installation finishes.</p>
+            <div class="dlg-actions">
+              <button type="button" class="btn">Later</button>
+              <button type="button" class="btn primary"><span class="btn-ico download" aria-hidden="true"></span> Install</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="lab-section" id="toast">
+        <h2>Toast</h2>
+        <p class="lab-note">Transient confirmation. Keep copy short; optional dismiss.</p>
+        <div class="lab-row" style="align-items:flex-start;flex-direction:column;gap:10px">
+          <div class="toast"><strong>Copied to clipboard</strong><button type="button" class="btn flat">Dismiss</button></div>
+          <div class="toast"><strong>Network connected</strong><span>Home 5G</span></div>
+          <div class="toast"><strong>Couldn’t save</strong><button type="button" class="btn flat">Retry</button></div>
+        </div>
+      </section>
+
+      <section class="lab-section" id="tip">
+        <h2>Tooltip</h2>
+        <p class="lab-note">Short hover help. One line when possible.</p>
+        <div class="lab-row" style="align-items:flex-start;gap:16px">
+          <div class="tip">Save (Ctrl+S)</div>
+          <div class="tip">Tooltip · short helper on hover</div>
+        </div>
+      </section>
+
+      <section class="lab-section" id="notif">
+        <h2>System notifications</h2>
+        <p class="lab-note">
+          Banner-style alerts from apps and the shell. Standard = read-only;
+          actionable = one or two flat buttons.
+        </p>
+        <div class="lab-row" style="align-items:flex-start;flex-direction:column;gap:12px;max-width:380px">
+          <div class="sys-notif" style="--tc:#3d8ae8">
+            <div class="sn-top">
+              <div class="sn-mark">M</div>
+              <div class="sn-body">
+                <div class="sn-app">Mail</div>
+                <div class="sn-title">New message from Alex</div>
+                <div class="sn-text">Are we still on for Thursday?</div>
+              </div>
+              <div class="sn-time">now</div>
+            </div>
+          </div>
+
+          <div class="sys-notif" style="--tc:#59d45b">
+            <div class="sn-top">
+              <div class="sn-mark">U</div>
+              <div class="sn-body">
+                <div class="sn-app">Updates</div>
+                <div class="sn-title">Generation 35 ready</div>
+                <div class="sn-text">Restart when you’re free to finish installing.</div>
+              </div>
+              <div class="sn-time">2m</div>
+            </div>
+            <div class="sn-actions">
+              <button type="button" class="btn flat">Later</button>
+              <button type="button" class="btn">Install</button>
+            </div>
+          </div>
+
+          <div class="sys-notif" style="--tc:#f2a65f">
+            <div class="sn-top">
+              <div class="sn-mark">C</div>
+              <div class="sn-body">
+                <div class="sn-app">Calendar</div>
+                <div class="sn-title">Design review in 10 min</div>
+                <div class="sn-text">Studio · with Ken</div>
+              </div>
+              <div class="sn-time">8m</div>
+            </div>
+            <div class="sn-actions">
+              <button type="button" class="btn flat">Snooze</button>
+              <button type="button" class="btn">Join</button>
+            </div>
+          </div>
+
+          <div class="sys-notif" style="--tc:var(--danger)">
+            <div class="sn-top">
+              <div class="sn-mark">!</div>
+              <div class="sn-body">
+                <div class="sn-app">Power</div>
+                <div class="sn-title">Battery low</div>
+                <div class="sn-text">About 12 minutes remaining.</div>
+              </div>
+              <div class="sn-time">now</div>
+            </div>
+            <div class="sn-actions">
+              <button type="button" class="btn">Power settings</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="lab-section" id="osd">
+        <h2>Volume, brightness &amp; status</h2>
+        <p class="lab-note">
+          Hardware OSDs — brief, centered, no chrome chrome. Level bar + value;
+          mute and lock use the compact status variant.
+        </p>
+        <div class="lab-row" style="align-items:flex-start;gap:16px;flex-wrap:wrap">
+          <div class="osd">
+            <div class="osd-head">
+              <span class="osd-ico volume" aria-hidden="true"></span>
+              <span>Volume</span>
+            </div>
+            <div class="osd-track"><span class="osd-fill" style="width:62%"></span></div>
+            <div class="osd-val">62%</div>
+          </div>
+
+          <div class="osd">
+            <div class="osd-head">
+              <span class="osd-ico brightness" aria-hidden="true"></span>
+              <span>Brightness</span>
+            </div>
+            <div class="osd-track"><span class="osd-fill" style="width:40%"></span></div>
+            <div class="osd-val">40%</div>
+          </div>
+
+          <div class="osd">
+            <div class="osd-head">
+              <span class="osd-ico mic" aria-hidden="true"></span>
+              <span>Microphone</span>
+            </div>
+            <div class="osd-track"><span class="osd-fill" style="width:78%"></span></div>
+            <div class="osd-val">78%</div>
+          </div>
+
+          <div class="osd osd-status">
+            <div class="osd-head">
+              <span class="osd-ico mute" aria-hidden="true"></span>
+              <span>Sound muted</span>
+            </div>
+          </div>
+
+          <div class="osd osd-status">
+            <div class="osd-head">
+              <span class="osd-ico lock" aria-hidden="true"></span>
+              <span>Caps Lock on</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="lab-section" id="scrim">
+        <h2>Scrim + dialog</h2>
+        <p class="lab-note">Dimmed backdrop behind a modal. Click-through blocked.</p>
+        <div class="lab-overlay-demo">
+          <div class="lab-scrim" aria-hidden="true"></div>
+          <div class="dialog">
+            <h3>Sign out of all sessions?</h3>
+            <p>Other devices will need to sign in again.</p>
+            <div class="dlg-actions">
+              <button type="button" class="btn">Cancel</button>
+              <button type="button" class="btn danger">Sign out</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+  <script src="js/shell.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      if (window.SettingsMock && SettingsMock.wireUI) SettingsMock.wireUI();
+    });
+  </script>
+</body>
+</html>
