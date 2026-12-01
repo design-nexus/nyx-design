@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Components — Nyx Design 1.0</title>
+  <link rel="stylesheet" href="css/mock.css" />
+  <link rel="stylesheet" href="css/design-lab.css" />
+</head>
+<body class="design-lab index-page">
+  <div class="app">
+    <div class="lab">
+      <div class="lab-intro">
+        <h1>Components</h1>
+        <p>
+          Component lab for Nyx Design 1.0. Tweak tokens and styles in
+          <code>css/mock.css</code>. Lab chrome lives in <code>css/design-lab.css</code>.
+        </p>
+        <nav class="lab-nav" aria-label="Jump">
+          <a href="#tokens">Tokens</a>
+          <a href="#buttons">Buttons</a>
+          <a href="#toggles">Toggles</a>
+          <a href="#segments">Segments</a>
+          <a href="#chips">Chips</a>
+          <a href="#fields">Fields</a>
+          <a href="#rows">Rows</a>
+          <a href="#choices">Choices</a>
+          <a href="#tiles">Tiles</a>
+          <a href="#themes">Themes</a>
+          <a href="#net">Net rows</a>
+          <a href="#surfaces">Selection surfaces</a>
+          <a href="#subpanel">Subpanel</a>
+          <a href="#banners">Banners</a>
+          <a href="#tabs">Tabs</a>
+          <a href="#staples">Library staples</a>
+          <a href="#section">Section vs accent</a>
+        </nav>
+      </div>
+
+      <!-- TOKENS -->
+      <section class="lab-section" id="tokens">
+        <h2>Tokens</h2>
+        <p class="lab-note">Core surfaces and accents from <code>:root</code>. Selection uses <code>--accent</code>; page chrome may use <code>--section</code>.</p>
+        <div class="lab-swatches">
+          <div class="lab-swatch" style="background:var(--bg)"><div>bg</div><span>#0d0e12</span></div>
+          <div class="lab-swatch" style="background:var(--bg-deep)"><div>bg-deep</div><span>#08090d</span></div>
+          <div class="lab-swatch" style="background:var(--sidebar)"><div>sidebar</div><span>#0a0b0f</span></div>
+          <div class="lab-swatch" style="background:var(--card)"><div>card</div><span>#191a21</span></div>
+          <div class="lab-swatch" style="background:var(--card-2)"><div>card-2</div><span>#1f2028</span></div>
+          <div class="lab-swatch" style="background:var(--accent);color:#0d0e12"><div>accent</div><span>#3d8ae8</span></div>
+          <div class="lab-swatch" style="background:var(--danger);color:#0d0e12"><div>danger</div><span>#f2655f</span></div>
+          <div class="lab-swatch" style="background:var(--text);color:#0d0e12"><div>text</div><span>#e7e8ee</span></div>
+          <div class="lab-swatch" style="background:var(--dim);color:#0d0e12"><div>dim</div><span>#a2a5ba</span></div>
+          <div class="lab-swatch" style="background:var(--mute);color:#0d0e12"><div>mute</div><span>#8a8ea8</span></div>
+        </div>
+      </section>
+
+      <!-- BUTTONS -->
+      <section class="lab-section" id="buttons">
+        <h2>Buttons</h2>
+        <p class="lab-note">
+          Same satin fill at every level. Hierarchy is rim only:
+          secondary · accent (thin blue border) · primary (thicker rim + outer glow) ·
+          danger (red border, text, glyph) · flat.
+          Press: sink + inset shadow. Focus: soft outer halo (always-on demos below; Tab to see live).
+        </p>
+        <div class="lab-label">Levels</div>
+        <div class="lab-row">
+          <button type="button" class="btn">Secondary</button>
+          <button type="button" class="btn accent"><span class="btn-ico plus" aria-hidden="true"></span> Accent</button>
+          <button type="button" class="btn primary"><span class="btn-ico download" aria-hidden="true"></span> Primary</button>
+          <button type="button" class="btn danger"><span class="btn-ico trash" aria-hidden="true"></span> Danger</button>
+          <button type="button" class="btn flat"><span class="btn-ico open" aria-hidden="true"></span> Flat</button>
+        </div>
+        <div class="lab-label">Focus (outer halo · <code>:focus-visible</code>)</div>
+        <div class="lab-row">
+          <button type="button" class="btn lab-focus">Secondary focused</button>
+          <button type="button" class="btn accent lab-focus">Accent focused</button>
+          <button type="button" class="btn primary lab-focus">Primary focused</button>
+          <button type="button" class="btn danger lab-focus">Danger focused</button>
+          <button type="button" class="btn flat lab-focus">Flat focused</button>
+        </div>
+        <div class="lab-label">Common actions</div>
+        <div class="lab-row">
+          <button type="button" class="btn primary"><span class="btn-ico download" aria-hidden="true"></span> Update</button>
+          <button type="button" class="btn accent"><span class="btn-ico plus" aria-hidden="true"></span> Add</button>
+          <button type="button" class="btn"><span class="btn-ico edit" aria-hidden="true"></span> Edit</button>
+          <button type="button" class="btn"><span class="btn-ico manage" aria-hidden="true"></span> Manage</button>
+          <button type="button" class="btn"><span class="btn-ico connect" aria-hidden="true"></span> Connect</button>
+          <button type="button" class="btn flat"><span class="btn-ico back" aria-hidden="true"></span> Back</button>
+        </div>
+        <div class="lab-label">Umbra tile (shared recipe)</div>
+        <div class="lab-row">
+          <span class="badge umbra-tile" style="--tc:var(--accent)"><b>1</b><span>update</span></span>
+          <span class="badge umbra-tile" style="--tc:#eeb43f"><b>3</b><span>new</span></span>
+          <span class="badge umbra-tile" style="--tc:var(--danger)"><b>!</b><span>alert</span></span>
+        </div>
+      </section>
+
+      <!-- TOGGLES -->
+      <section class="lab-section" id="toggles">
+        <h2>Toggles</h2>
+        <p class="lab-note">38×22 switch. On = accent wash + accent knob.</p>
+        <div class="lab-demo">
+          <div class="card">
+            <div class="row"><div class="row-main"><div class="row-title">Off</div><div class="row-desc">Default track</div></div><button type="button" class="toggle"></button></div>
+            <div class="row"><div class="row-main"><div class="row-title">On</div><div class="row-desc">Accent tint</div></div><button type="button" class="toggle on"></button></div>
+            <div class="row"><div class="row-main"><div class="row-title">Wi-Fi</div><div class="row-desc">Click to toggle</div></div><button type="button" class="toggle on"></button></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SEGMENTS -->
+      <section class="lab-section" id="segments">
+        <h2>Segmented control</h2>
+        <p class="lab-note">Mutually exclusive options in a field track.</p>
+        <div class="lab-row">
+          <div class="seg">
+            <button type="button" class="active">List</button>
+            <button type="button">Icons</button>
+            <button type="button">Columns</button>
+          </div>
+          <div class="seg">
+            <button type="button" class="active">All</button>
+            <button type="button">Unread</button>
+          </div>
+          <div class="seg">
+            <button type="button">Quiet</button>
+            <button type="button" class="active">Balanced</button>
+            <button type="button">Fast</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- CHIPS -->
+      <section class="lab-section" id="chips">
+        <h2>Chips</h2>
+        <p class="lab-note">Filters and presets. Active uses accent wash + rim.</p>
+        <div class="lab-row" data-chips>
+          <button type="button" class="chip active">Default</button>
+          <button type="button" class="chip">Tight</button>
+          <button type="button" class="chip">Airy</button>
+          <button type="button" class="chip">Soft</button>
+          <button type="button" class="chip">Glass</button>
+          <button type="button" class="chip">Flat</button>
+        </div>
+      </section>
+
+      <!-- FIELDS -->
+      <section class="lab-section" id="fields">
+        <h2>Fields</h2>
+        <p class="lab-note">Selects and sliders share the satin control language.</p>
+        <div class="lab-demo">
+          <div class="card">
+            <div class="row">
+              <div class="row-main"><div class="row-title">Select</div></div>
+              <select class="select"><option>Automatic</option><option>5 GHz</option><option>2.4 GHz</option></select>
+            </div>
+            <div class="row">
+              <div class="row-main"><div class="row-title">Brightness</div></div>
+              <div class="slider" style="min-width:180px"><div class="track"><div class="fill" style="width:68%"></div><div class="thumb" style="left:68%"></div></div><span class="val">68%</span></div>
+            </div>
+            <div class="row">
+              <div class="row-main"><div class="row-title">Volume</div></div>
+              <div class="slider" style="min-width:180px"><div class="track"><div class="fill" style="width:40%"></div><div class="thumb" style="left:40%"></div></div><span class="val">40%</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ROWS -->
+      <section class="lab-section" id="rows">
+        <h2>Rows &amp; cards</h2>
+        <p class="lab-note">Grouped settings list. Drill-in rows deepen the wash and nudge the chevron on press — no button squash.</p>
+        <div class="lab-demo">
+          <div class="group-title">Example group</div>
+          <div class="card">
+            <div class="row"><div class="row-main"><div class="row-title">Title only</div></div><button type="button" class="btn">Action</button></div>
+            <div class="row"><div class="row-main"><div class="row-title">With description</div><div class="row-desc">Secondary line in mute</div></div><button type="button" class="toggle on"></button></div>
+            <div class="row nav"><div class="row-main"><div class="row-title">Drill-in</div><div class="row-desc">Opens a subpanel</div></div><span class="chev">›</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CHOICES -->
+      <section class="lab-section" id="choices">
+        <h2>Choice cards &amp; profiles</h2>
+        <p class="lab-note">Selected state = accent wash + 1.5px accent rim (<code>--accent</code>, not <code>--section</code>).</p>
+        <div class="lab-label">Choice grid</div>
+        <div class="choice-grid" data-choice>
+          <button type="button" class="choice-card on"><span class="cc-icon" style="--tc:#3d8ae8">Hy</span><span class="cc-name">Hybrid</span><span class="cc-about">Both GPUs</span></button>
+          <button type="button" class="choice-card"><span class="cc-icon glyph ic-igpu" aria-hidden="true"></span><span class="cc-name">Integrated</span><span class="cc-about">Quieter</span></button>
+          <button type="button" class="choice-card"><span class="cc-icon glyph ic-dgpu" aria-hidden="true"></span><span class="cc-name">Discrete</span><span class="cc-about">Full GPU</span></button>
+        </div>
+        <div class="lab-label" style="margin-top:16px">Power profiles</div>
+        <div class="pwr-profiles" data-choice role="radiogroup" aria-label="Power profile">
+          <button type="button" class="pwr-profile" role="radio">
+            <span class="pwr-profile-icon ic-quiet" aria-hidden="true"></span>
+            <span class="pwr-profile-name">Quiet</span>
+            <span class="pwr-profile-about">Cooler and quieter</span>
+          </button>
+          <button type="button" class="pwr-profile" role="radio">
+            <span class="pwr-profile-icon ic-balanced" aria-hidden="true"></span>
+            <span class="pwr-profile-name">Balanced</span>
+            <span class="pwr-profile-about">For most things</span>
+          </button>
+          <button type="button" class="pwr-profile on" role="radio" aria-checked="true">
+            <span class="pwr-profile-icon ic-fast" aria-hidden="true"></span>
+            <span class="pwr-profile-name">Fast</span>
+            <span class="pwr-profile-about">Fastest, warmest</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- TILES -->
+      <section class="lab-section" id="tiles">
+        <h2>Action tiles &amp; app marks</h2>
+        <p class="lab-note">Quick actions use a tinted Umbra wash. App marks are letter tiles with <code>--tc</code>.</p>
+        <div class="lab-label">Quick actions <span style="font-weight:500;text-transform:none;letter-spacing:0;color:var(--mute)">(press for sink)</span></div>
+        <div class="action-grid" style="max-width:480px">
+          <button type="button" class="action-tile"><span class="at-icon lock" aria-hidden="true"></span>Lock</button>
+          <button type="button" class="action-tile danger"><span class="at-icon restart" aria-hidden="true"></span>Restart</button>
+          <button type="button" class="action-tile danger"><span class="at-icon power" aria-hidden="true"></span>Shut down</button>
+        </div>
+        <div class="lab-label" style="margin-top:16px">App marks</div>
+        <div class="lab-row">
+          <span class="lab-mark" style="--tc:#3d8ae8">Wb</span>
+          <span class="lab-mark" style="--tc:#59d45b">Ml</span>
+          <span class="lab-mark" style="--tc:#eeb43f">Fl</span>
+          <span class="lab-mark" style="--tc:#8b6cf0">Nt</span>
+          <span class="lab-mark" style="--tc:#7dcfff">Ag</span>
+        </div>
+        <div class="lab-demo" style="margin-top:12px">
+          <div class="card app-defaults">
+            <div class="app-row"><span class="app-tile" style="--tc:#3d8ae8">Wb</span><span class="app-label">Web browser</span><select class="select"><option>Nyx Browser</option></select></div>
+            <div class="app-row"><span class="app-tile" style="--tc:#59d45b">Ml</span><span class="app-label">Mail</span><select class="select"><option>Nyx Mail</option></select></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- THEMES -->
+      <section class="lab-section" id="themes">
+        <h2>Theme tiles</h2>
+        <p class="lab-note">Appearance pickers. Selected rim uses <code>--accent</code>. Press sinks the tile.</p>
+        <div class="theme-grid" data-choice style="max-width:480px">
+          <button type="button" class="theme on" style="--sw-bg:#1a1b26;--sw-card:#24283b;--sw-accent:#7aa2f7">
+            <div class="sw"><div class="sw-inner"><div class="desk"></div><div class="win"></div><div class="dots"><i style="background:#f7768e"></i><i style="background:#e0af68"></i><i style="background:#9ece6a"></i></div></div></div>
+            <div class="theme-name">Tokyo Night</div>
+          </button>
+          <button type="button" class="theme" style="--sw-bg:#24273a;--sw-card:#363a4f;--sw-accent:#8aadf4">
+            <div class="sw"><div class="sw-inner"><div class="desk"></div><div class="win"></div><div class="dots"><i style="background:#ed8796"></i><i style="background:#f5a97f"></i><i style="background:#a6da95"></i></div></div></div>
+            <div class="theme-name">Catppuccin</div>
+          </button>
+          <button type="button" class="theme" style="--sw-bg:#0f1419;--sw-card:#1c2128;--sw-accent:#59c2ff">
+            <div class="sw"><div class="sw-inner"><div class="desk"></div><div class="win"></div><div class="dots"><i style="background:#f07178"></i><i style="background:#ffb454"></i><i style="background:#aad94c"></i></div></div></div>
+            <div class="theme-name">Ayu</div>
+          </button>
+        </div>
+      </section>
+
+      <!-- NET ROWS -->
+      <section class="lab-section" id="net">
+        <h2>Net / Wi‑Fi rows</h2>
+        <p class="lab-note">List selection — deepen wash on press (same family as drill-ins), accent rim when on.</p>
+        <div class="lab-demo">
+          <div class="card">
+            <div class="net-list" data-choice>
+              <button type="button" class="net-row on">
+                <span class="sig full" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                <span class="nr-main"><span class="nr-title">Home 5G</span><span class="nr-desc">Connected · WPA3</span></span>
+              </button>
+              <button type="button" class="net-row">
+                <span class="sig mid" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                <span class="nr-main"><span class="nr-title">Cafe Guest</span><span class="nr-desc">Open</span></span>
+              </button>
+              <button type="button" class="net-row">
+                <span class="sig low" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                <span class="nr-main"><span class="nr-title">Printer-Setup</span><span class="nr-desc">Weak</span></span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SELECTION SURFACES -->
+      <section class="lab-section" id="surfaces">
+        <h2>Selection surfaces</h2>
+        <p class="lab-note">Monitors, disk segments, workspaces — wash/brightness press, not button squash.</p>
+        <div class="lab-label">Monitors</div>
+        <div class="lab-demo">
+          <div class="mon-arrange" data-choice style="min-height:140px;padding:12px">
+            <button type="button" class="mon-box built on"><span class="mon-label">1</span><span class="mon-name">Built-in</span></button>
+            <button type="button" class="mon-box ext"><span class="mon-label">2</span><span class="mon-name">HDMI</span></button>
+          </div>
+        </div>
+        <div class="lab-label">Disk map</div>
+        <div class="lab-demo">
+          <div class="disk-map" data-choice style="height:72px">
+            <button type="button" class="disk-seg on" style="flex:2.2;--fs:#4d9fff"><span class="seg-label"><strong>nyx</strong><span>180 GB</span></span></button>
+            <button type="button" class="disk-seg" style="flex:1;--fs:#9ece6a"><span class="seg-label"><strong>data</strong><span>80 GB</span></span></button>
+            <button type="button" class="disk-seg free" style="flex:0.8"><span class="seg-label"><strong>Free</strong><span>40 GB</span></span></button>
+          </div>
+        </div>
+        <div class="lab-label">Workspaces</div>
+        <div class="ws-mock" data-choice style="max-width:360px">
+          <button type="button" class="ws-tile on">1<div class="ws-wins"><b></b><b></b></div></button>
+          <button type="button" class="ws-tile">2<div class="ws-wins"><b></b></div></button>
+        </div>
+      </section>
+
+      <!-- SUBPANEL -->
+      <section class="lab-section" id="subpanel">
+        <h2>Subpanel chrome</h2>
+        <p class="lab-note">Drill-in destination. Flat Back + title; content reuses rows/cards.</p>
+        <div class="lab-demo">
+          <div class="subpanel on" style="gap:12px">
+            <button type="button" class="btn flat back"><span class="btn-ico back" aria-hidden="true"></span> Back</button>
+            <div class="group-title">Wi‑Fi details</div>
+            <div class="card">
+              <div class="row"><div class="row-main"><div class="row-title">Network</div><div class="row-desc">Home 5G</div></div></div>
+              <div class="row"><div class="row-main"><div class="row-title">IPv4</div><div class="row-desc">192.168.1.42</div></div></div>
+              <div class="row nav"><div class="row-main"><div class="row-title">Advanced</div><div class="row-desc">DNS, routes</div></div><span class="chev">›</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- BANNERS -->
+      <section class="lab-section" id="banners">
+        <h2>Banners &amp; update row</h2>
+        <p class="lab-note">Needs-you banner and contextual primary action. Flash on press — no squash.</p>
+        <div class="lab-demo">
+          <div class="banner"><strong>A firmware update is ready</strong><span class="row-desc" style="margin:0">UEFI dbx</span><span class="chev">›</span></div>
+          <div style="height:10px"></div>
+          <div class="hm-upd">
+            <span class="hm-upd-icon" aria-hidden="true"></span>
+            <div class="hm-upd-text">
+              <div class="hm-upd-title"><b>1 update</b> · Generation 34 → 35</div>
+              <div class="hm-upd-desc">System package · checked just now</div>
+            </div>
+            <button type="button" class="btn primary"><span class="btn-ico download" aria-hidden="true"></span> Update</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TABS -->
+      <section class="lab-section" id="tabs">
+        <h2>Page tabs</h2>
+        <p class="lab-note">Active tab underline uses page <code>--section</code> (chrome), not control accent.</p>
+        <div class="lab-demo section-teal" style="--section:#4d9fff">
+          <div class="page-head" style="padding:0;border:none;margin:0">
+            <div class="tabs">
+              <button type="button" class="tab active">Defaults</button>
+              <button type="button" class="tab">Software</button>
+              <button type="button" class="tab">Extensions</button>
+            </div>
+          </div>
+        </div>
+        <div class="lab-demo section-pink" style="--section:#f7768e;margin-top:10px">
+          <div class="page-head" style="padding:0;border:none;margin:0">
+            <div class="tabs">
+              <button type="button" class="tab active">Sign-in</button>
+              <button type="button" class="tab">Lock Screen</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- LIBRARY STAPLES -->
+      <section class="lab-section" id="staples">
+        <h2>Library staples</h2>
+        <p class="lab-note">
+          Common UI-kit pieces apps may not lean on yet — still part of Nyx Design 1.0 so
+          Settings, Files, Mail, dialogs, and toasts share one language. Prefer these over inventing new chrome.
+        </p>
+
+        <div class="lab-label">Text field &amp; textarea</div>
+        <div class="lab-row">
+          <input class="field" type="text" placeholder="Display name" />
+          <input class="field" type="password" placeholder="Password" value="••••••••" />
+        </div>
+        <textarea class="field-area" placeholder="Notes / description"></textarea>
+
+        <div class="lab-label" style="margin-top:16px">Checkbox &amp; radio</div>
+        <div class="lab-row">
+          <label class="check"><input type="checkbox" checked /><i></i> Remember this network</label>
+          <label class="check"><input type="checkbox" /><i></i> Connect automatically</label>
+        </div>
+        <div class="lab-row">
+          <label class="radio"><input type="radio" name="lab-r" checked /><i></i> Automatic</label>
+          <label class="radio"><input type="radio" name="lab-r" /><i></i> Manual</label>
+        </div>
+
+        <div class="lab-label" style="margin-top:16px">Progress &amp; spinner</div>
+        <div class="lab-row">
+          <div class="progress" style="flex:1"><i style="width:62%"></i></div>
+          <span class="spinner" aria-label="Loading"></span>
+        </div>
+
+        <div class="lab-label" style="margin-top:16px">Alerts</div>
+        <div class="lab-row" style="align-items:stretch">
+          <div class="alert"><strong>Info</strong><span>Something needs attention.</span></div>
+          <div class="alert warn"><strong>Warning</strong><span>Battery is low.</span></div>
+          <div class="alert ok"><strong>Success</strong><span>Update installed.</span></div>
+          <div class="alert danger"><strong>Error</strong><span>Couldn’t connect.</span></div>
+        </div>
+
+        <div class="lab-label" style="margin-top:16px">Text link · icon button · avatar · separator</div>
+        <div class="lab-row">
+          <button type="button" class="text-link">Learn more</button>
+          <button type="button" class="btn ico-only" aria-label="Add"><span class="btn-ico plus" aria-hidden="true"></span></button>
+          <button type="button" class="btn flat ico-only" aria-label="Back"><span class="btn-ico back" aria-hidden="true"></span></button>
+          <span class="avatar" style="--tc:#3d8ae8">K</span>
+          <span class="avatar" style="--tc:#59d45b">N</span>
+        </div>
+        <div class="lab-label" style="margin-top:16px">Empty state</div>
+        <div class="empty">
+          <div class="empty-mark" aria-hidden="true"></div>
+          <strong>No VPN configurations</strong>
+          <span>Add a service from Accounts, or import a WireGuard file.</span>
+          <button type="button" class="btn accent"><span class="btn-ico plus" aria-hidden="true"></span> Add</button>
+        </div>
+      </section>
+
+      <!-- SECTION VS ACCENT -->
+      <section class="lab-section" id="section">
+        <h2>Section vs accent</h2>
+        <p class="lab-note">
+          Two jobs, never mixed. <code>--section</code> = “which place am I in?”
+          <code>--accent</code> = “what did I select?”
+        </p>
+        <p class="lab-note">
+          <strong>Where you see <code>--section</code>:</strong>
+          Network’s cyan page title + Wi‑Fi/VPN tab underline; Power’s green title + battery preview glow;
+          Security’s pink Sign‑in / Lock Screen tabs; Files’ amber window chrome; Mail’s green Imbox mark.
+          Same idea as a folder’s color vs the blue selection ring in a file manager.
+        </p>
+        <p class="lab-note">
+          <strong>Where you see <code>--accent</code> (#3d8ae8):</strong>
+          the Wi‑Fi network you tapped, a Power profile card, an on toggle, a primary button rim,
+          a selected theme tile — always the same blue, even on a teal or amber page,
+          so controls don’t change meaning when you switch sidebar pages.
+        </p>
+        <div class="lab-grid">
+          <div class="lab-demo section-teal">
+            <div class="kicker" style="color:var(--section)">Network · section</div>
+            <div class="tabs" style="margin:6px 0 10px">
+              <button type="button" class="tab active">Wi‑Fi</button>
+              <button type="button" class="tab">VPN</button>
+            </div>
+            <div class="choice-grid" data-choice style="grid-template-columns:1fr">
+              <button type="button" class="choice-card on"><span class="cc-name">Home 5G</span><span class="cc-about">Selected → accent</span></button>
+            </div>
+          </div>
+          <div class="lab-demo section-amber">
+            <div class="kicker" style="color:var(--section)">Power · section</div>
+            <div class="tabs" style="margin:6px 0 10px">
+              <button type="button" class="tab active">Battery</button>
+              <button type="button" class="tab">Power</button>
+            </div>
+            <div class="choice-grid" data-choice style="grid-template-columns:1fr">
+              <button type="button" class="choice-card on"><span class="cc-name">Balanced</span><span class="cc-about">Selected → accent</span></button>
+            </div>
+          </div>
+          <div class="lab-demo section-green">
+            <div class="kicker" style="color:var(--section)">Apps · section</div>
+            <div class="tabs" style="margin:6px 0 10px">
+              <button type="button" class="tab active">Defaults</button>
+              <button type="button" class="tab">Software</button>
+            </div>
+            <div class="choice-grid" data-choice style="grid-template-columns:1fr">
+              <button type="button" class="choice-card on"><span class="cc-name">Web browser</span><span class="cc-about">Selected → accent</span></button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="lab-section">
+        <h2>How to use</h2>
+        <p class="lab-note" style="margin:0">
+          Edit component styles in <code>css/mock.css</code>.
+          Lab layout only lives in <code>css/design-lab.css</code>.
+          Open <code>index.html</code> in a browser and refresh to review.
+        </p>
+      </section>
+    </div>
+  </div>
+  <script src="js/shell.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      if (window.SettingsMock && SettingsMock.wireUI) SettingsMock.wireUI();
+      document.querySelectorAll(".lab-demo .tabs").forEach(function (bar) {
+        bar.querySelectorAll(".tab").forEach(function (tab) {
+          tab.addEventListener("click", function () {
+            bar.querySelectorAll(".tab").forEach(function (t) { t.classList.remove("active"); });
+            tab.classList.add("active");
+          });
+        });
+      });
+    });
+  </script>
+</body>
+</html>
