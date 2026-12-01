@@ -20,10 +20,10 @@ sys.dont_write_bytecode = True
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
-from sets import colour_tile, common, frame, mono, paper, tinted, umbra_tile  # noqa: E402
+from sets import colour_tile, common, frame, mono, paper, tinted, umbra_tile, vibrant  # noqa: E402
 
-SETS = [("umbra", umbra_tile), ("tinted", tinted), ("frame", frame), ("colour-tile", colour_tile),
-        ("mono", mono), ("paper", paper)]
+SETS = [("umbra", umbra_tile), ("vibrant", vibrant), ("tinted", tinted), ("frame", frame),
+        ("colour-tile", colour_tile), ("mono", mono), ("paper", paper)]
 FIXED = [16, 22, 24, 32, 48]
 P = common.umbra_palette
 OMARCHY = Path("/usr/share/omarchy/themes")

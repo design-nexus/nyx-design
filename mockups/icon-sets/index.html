@@ -41,8 +41,8 @@
 <h1>Nyx icon sets</h1>
 <p>Icon sets to sit beside Umbra, each covering folders, file types, code, devices and
 status, plus a matching style for app icons. Umbra Tile and today's app icons come first in
-every group, for comparison. These are the five kept: G and K are Umbra Tile with one thing
-changed (the same glyphs, marks and stroke widths); C, D and E are the earlier directions.
+every group, for comparison. V is Umbra with quieter satin and punchier glyphs; G and K change
+one other thing (the same glyphs, marks and stroke widths); C, D and E are the earlier directions.
 Each group shows one view across all the sets, so arrowing through a group compares them
 side by side.</p>
 <p>Every set is drawn by code in <code>sets/</code>, which takes the same
@@ -60,6 +60,7 @@ icon tried, and brand and language marks are left exactly as Umbra draws them.</
     .map((v) => `<a class="${v === t ? "on" : ""}" href="?theme=${v}">${v[0].toUpperCase() + v.slice(1)}</a>`).join("");
   const sets = [
     ["umbra", "Umbra Tile (today)", "Satin tiles, coloured line glyphs; apps on the Nyx tile"],
+    ["vibrant", "V · Vibrant Satin", "Quieter satin, punchier glyphs so the colour isn't muted"],
     ["tinted", "G · Tinted Tile", "Umbra Tile, each tile washed in its own colour"],
     ["frame", "K · Frame", "Umbra's lines in an outlined tile of their colour"],
     ["colour-tile", "C · Colour Tile", "A squircle in the swatch with a white shape"],

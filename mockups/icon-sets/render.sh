@@ -2,7 +2,7 @@
 # Check the icon sets, write their pages and photograph them into shots/ with headless
 # Chromium. Nothing opens on screen.
 # Usage: ./render.sh             every set
-#        ./render.sh frame mono  only these sets (umbra, tinted, frame, colour-tile, mono, paper)
+#        ./render.sh frame mono  only these sets (umbra, vibrant, tinted, frame, colour-tile, mono, paper)
 set -euo pipefail
 cd "$(dirname "$0")"
 python3 render.py

@@ -1,8 +1,11 @@
 """Umbra Tile's drawing, with the parts the Umbra-like sets change passed in: the tile
 behind the glyph, a fill inside folder and page outlines, a glow under the lines and the
 glyph's scale. Glyph positions, stroke widths and small-size rules are Umbra Tile's."""
+import colorsys
+
 from .common import (G, SQUIRCLE, app_tones, blur, linear, logo_image, make_icons, mark, mix, placed,
                      small, spec_colour, stroke, surfaces, svg, w)
+from umbra.palette import hex_rgb, rgb_hex
 
 
 def satin(p, col, size, shape="squircle"):
@@ -11,8 +14,9 @@ def satin(p, col, size, shape="squircle"):
     return _tile(p, col, s["tile_top"], s["tile_bottom"], 0.3, shape)
 
 
-def _tile(p, col, top, bottom, rim, shape="squircle"):
-    glow = 0.14 if p["light"] else 0.2
+def _tile(p, col, top, bottom, rim, shape="squircle", glow=None):
+    if glow is None:
+        glow = 0.14 if p["light"] else 0.2
     defs = (linear("t", top, bottom)
             + f'<radialGradient id="g" cx=".18" cy=".1" r=".75"><stop offset="0" stop-color="{col}" '
               f'stop-opacity="{glow}"/><stop offset="1" stop-color="{col}" stop-opacity="0"/></radialGradient>')
@@ -32,6 +36,34 @@ def tinted(p, col, size, shape="squircle"):
     top, bottom = (mix(s["tile_top"], col, 0.1), mix(s["tile_bottom"], col, 0.16)) if p["light"] else \
         (mix(s["tile_top"], col, 0.2), mix(s["tile_bottom"], col, 0.1))
     return _tile(p, col, top, bottom, 0.42, shape)
+
+
+def vibrant(p, col, size, shape="squircle"):
+    """A quieter satin: pulled toward the background so it doesn't mute the glyph."""
+    s = surfaces(p)
+    top = mix(s["tile_top"], p["bg"], 0.45)
+    bottom = mix(s["tile_bottom"], p["bg"], 0.3)
+    glow, rim = (0.05, 0.12) if p["light"] else (0.07, 0.14)
+    return _tile(p, col, top, bottom, rim, shape, glow)
+
+
+def punch(col, light):
+    """More saturated, a touch brighter on dark (deeper on light) so a stroke pops on satin."""
+    h, l, s = colorsys.rgb_to_hls(*hex_rgb(col))
+    s = min(1.0, s * 1.4 + 0.06)
+    if light:
+        l = max(0.26, min(0.55, l * 0.9))
+    else:
+        l = min(0.74, l * 1.1 + 0.05)
+    return rgb_hex(colorsys.hls_to_rgb(h, l, s))
+
+
+def punch_palette(p):
+    """Palette with punched accent and swatches; bg/text unchanged."""
+    out = dict(p)
+    out["accent"] = punch(p["accent"], p["light"])
+    out["swatches"] = {k: punch(v, p["light"]) for k, v in p["swatches"].items()}
+    return out
 
 
 def frame(p, col, size, shape="squircle"):
