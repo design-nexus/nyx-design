@@ -554,7 +554,7 @@
     var bar = document.createElement("div");
     bar.className = "compare-bar";
     bar.innerHTML =
-      '<span class="compare-label">Ascendant Design 1.0</span>' +
+      '<span class="compare-label">Nyx Design 1.0</span>' +
       '<nav class="compare-tabs" aria-label="Lab pages">' +
       tabs
         .map(function (t) {

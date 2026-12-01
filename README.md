@@ -1,6 +1,6 @@
-# Ascendant Design 1.0
+# Nyx Design 1.0
 
-Component lab and design-system source for Ascendant.
+Component lab and design-system source for NyxOS.
 
 ## Open the lab
 

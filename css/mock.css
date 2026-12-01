@@ -1,4 +1,4 @@
-/* Ascendant Design 1.0 — tokens and components */
+/* Nyx Design 1.0 — tokens and components */
 
 @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
 
@@ -56,7 +56,7 @@ body.has-compare { margin: 0; }
 body.has-compare .app { margin-top: 0; }
 
 :root {
-  /* Ascendant Design 1.0 tokens */
+  /* Nyx Design 1.0 tokens */
   --bg: #0d0e12;
   --bg-deep: #08090d;
   --sidebar: #0a0b0f;
@@ -655,7 +655,7 @@ body.index-page .app {
 /* ---------- Buttons ---------- */
 
 /* Shared satin tile recipe (glow + hairline). --tc sets the accent. */
-.asc-tile,
+.nyx-tile,
 .badge {
   --_top: color-mix(in srgb, var(--text) 13%, var(--bg));
   --_bot: color-mix(in srgb, var(--text) 4%, var(--bg));
@@ -3514,7 +3514,7 @@ button.back {
   .choice-grid, .auth-grid, .action-grid { grid-template-columns: 1fr; }
 }
 
-/* ---------- Ascendant Design 1.0 library staples ---------- */
+/* ---------- Nyx Design 1.0 library staples ---------- */
 
 .field,
 .field-area {
